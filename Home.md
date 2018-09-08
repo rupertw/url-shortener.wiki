@@ -1,5 +1,5 @@
 # UrlShortener
-中文文档
+[中文文档][https://github.com/rupertw/url-shortener/wiki/zh_overview]
 
 # Overview
 UrlShortener ia a service for shortening URL, similar to [百度短网址][dwz] and [新浪短网址][sina].
