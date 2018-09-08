@@ -1,5 +1,5 @@
 # UrlShortener
-[中文文档][https://github.com/rupertw/url-shortener/wiki/zh_overview]
+[中文文档][zh_overview]
 
 # Overview
 UrlShortener ia a service for shortening URL, similar to [百度短网址][dwz] and [新浪短网址][sina].
@@ -17,6 +17,7 @@ UrlShortener ia a service for shortening URL, similar to [百度短网址][dwz] 
   >  * Redis service
   >  * Docker Engine (optional)
 
+[zh_overview]:https://github.com/rupertw/url-shortener/wiki/zh_overview
 [maven]:https://maven.apache.org
 [dwz]:http://dwz.cn/
 [sina]:http://sina.lt/
