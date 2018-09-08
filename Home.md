@@ -2,7 +2,7 @@
 [中文文档][zh_overview]
 
 # Overview
-UrlShortener ia a service for shortening URL, similar to [百度短网址][dwz] and [新浪短网址][sina].
+UrlShortener ia a service for shortening URL, similar to [Google URL Shortener][goo] and [百度短网址][dwz].
 
 # Features
 - Development based on Spring Boot and Redis.
@@ -10,14 +10,58 @@ UrlShortener ia a service for shortening URL, similar to [百度短网址][dwz] 
 - Providing extended HTTP-based API for data statistics, such as the most top N visited short URLs.
 - Support for building docker image by a maven plugin named dockerfile-maven-plugin.
 
-# Contents
+# Quick Start
   >  The minimum requirements to run the quick start are: 
   >  * JDK 1.8 or above
-  >  * A java-based project management software like [Maven][maven]
-  >  * Redis service
-  >  * Docker Engine (optional)
+  >  * Git
+  >  * Maven 3.5.3 or above
+  >  * Redis server
+  >  * Docker Engine
+  >  * An Java IDE like IntelliJ IDEA (optional)
+  
+  1. Clone
+     ```
+     > git clone https://github.com/rupertw/url-shortener.git
+     > cd url-shortener
+     ```
+  2. Modifiy application.properties
+     ``` 
+     #默认8080端口
+     #server.port=80
+     
+     #域名
+     url.shortener.service.host=http://www.me
+   
+     #SnowFlake
+     snowflake.datacenterId=1
+     snowflake.machineId=1
+   
+     #Redis
+     spring.redis.host=localhost
+     spring.redis.port=6379
+     spring.redis.password=todo
+     spring.redis.database=1
+     ...
+     ```
+  3. Build an image from the Dockerfile
+     ```
+     > mvn -DskipTests clean package -U
+     > mvn dockerfile:build
+     ```
+  4. Create a container layer over the new image, and then start it
+     ```
+     > docker run -p 80:8080 rupertw/url-shortener:1.0.0.RELEASE
+     ```
+  5. Test the HTTP-based APIs
+     ```
+     www.me/shorten?url=https://github.com/rupertw/url-shortener
+     www.me/original?surl=http://www.me/cu9Wsskgwd
+     www.me/statistics/topnVisit?topn=5
+     ```
 
-[zh_overview]:https://github.com/rupertw/url-shortener/wiki/zh_overview
-[maven]:https://maven.apache.org
+# Reference
+* [如何将一个长URL转换为一个短URL？](https://blog.csdn.net/xlgen157387/article/details/80026452)
+* [SpringMVC4.1之Controller层最佳实践](https://github.com/kuitos/kuitos.github.io/issues/9)
+
+[goo]:https://goo.gl/
 [dwz]:http://dwz.cn/
-[sina]:http://sina.lt/
