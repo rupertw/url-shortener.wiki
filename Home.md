@@ -63,5 +63,6 @@ UrlShortener ia a service for shortening URL, similar to [Google URL Shortener][
 * [如何将一个长URL转换为一个短URL？](https://blog.csdn.net/xlgen157387/article/details/80026452)
 * [SpringMVC4.1之Controller层最佳实践](https://github.com/kuitos/kuitos.github.io/issues/9)
 
+[zh_overview]:https://github.com/rupertw/url-shortener/wiki/zh_overview
 [goo]:https://goo.gl/
 [dwz]:http://dwz.cn/
