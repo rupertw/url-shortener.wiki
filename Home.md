@@ -2,12 +2,13 @@
 [中文文档][zh_overview]
 
 # Overview
-UrlShortener ia a service for shortening URL, similar to [Google URL Shortener][goo] and [百度短网址][dwz].
+UrlShortener is a quick, open-source project for shortening URL, you can easily host your own URL shortener service with it, similar to [TinyURL.com][tinyurl] and [百度短网址][dwz], plus basic statistics over the data.
 
 # Features
 - Development based on Spring Boot and Redis.
+- Support for configuring blacklist for long URL via domains.
 - Providing HTTP-based APIs for shortening a URL and get the original URL.
-- Providing extended HTTP-based API for data statistics, such as the most top N visited short URLs.
+- Providing extended HTTP-based APIs for data statistics, such as the most top N visited short URLs.
 - Support for building docker image by a maven plugin named dockerfile-maven-plugin.
 
 # Quick Start
@@ -17,14 +18,14 @@ UrlShortener ia a service for shortening URL, similar to [Google URL Shortener][
   >  * Maven 3.5.3 or above
   >  * Redis server
   >  * Docker Engine
-  >  * An Java IDE like IntelliJ IDEA (optional)
+  >  * A Java IDE like IntelliJ IDEA (optional)
   
   1. Clone
      ```
      > git clone https://github.com/rupertw/url-shortener.git
      > cd url-shortener
      ```
-  2. Modifiy application.properties
+  2. Modifiy application.properties, blacklist
      ``` 
      #默认8080端口
      #server.port=80
@@ -42,6 +43,10 @@ UrlShortener ia a service for shortening URL, similar to [Google URL Shortener][
      spring.redis.password=todo
      spring.redis.database=1
      ...
+     ```
+     ``` 
+     #xxx.com
+     yyy.com
      ```
   3. Build an image from the Dockerfile
      ```
@@ -64,5 +69,5 @@ UrlShortener ia a service for shortening URL, similar to [Google URL Shortener][
 * [SpringMVC4.1之Controller层最佳实践](https://github.com/kuitos/kuitos.github.io/issues/9)
 
 [zh_overview]:https://github.com/rupertw/url-shortener/wiki/zh_overview
-[goo]:https://goo.gl/
+[tinyurl]:https://tinyurl.com/
 [dwz]:http://dwz.cn/
